@@ -253,6 +253,8 @@
       const top = el("div", "row");
       top.append(el("span", "when", when(r)), el("span", "litres", `+${num(r.litres_est, 1)} l`));
       const meta = [`${num(r.odometer_km)} km`, `${r.from_pct} % → ${r.to_pct} %`];
+      // Km driven between the readings around the fill (included in the litres).
+      if (r.km_in_window) meta.push(`${num(r.km_in_window)} km driven around fill`);
       if (r.km_since_prev != null) meta.push(`${num(r.km_since_prev)} km in ${num(r.days_since_prev, 1)} d`);
       if (r.l_per_100km != null) meta.push(`${num(r.l_per_100km, 1)} l/100 km`);
       li.append(top, el("div", "meta", meta.join(" · ")));
