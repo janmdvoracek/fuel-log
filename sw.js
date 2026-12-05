@@ -1,6 +1,6 @@
 // Keeps the page itself available offline. Car data always comes from the
 // network (the page shows its last copy from localStorage when offline).
-const CACHE = "fuel-log-v1";
+const CACHE = "fuel-log-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
